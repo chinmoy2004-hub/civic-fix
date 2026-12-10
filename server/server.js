@@ -10,8 +10,11 @@ const app = express();
  
 // Middleware
  // Middleware
-app.use(cors({
-  origin: "https://civic-fix-4.onrender.com",
+ app.use(cors({
+  origin: [
+    "https://chinmoy2004-hub.github.io",
+    "http://localhost:5173"
+  ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));

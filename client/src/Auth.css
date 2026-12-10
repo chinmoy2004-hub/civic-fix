@@ -1,0 +1,419 @@
+/* =====================================
+   CIVIC FIX - PROFESSIONAL AUTH DESIGN
+===================================== */
+
+.auth-section {
+  min-height: 82vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(74, 222, 128, 0.18), transparent 32%),
+    radial-gradient(circle at 90% 85%, rgba(22, 101, 52, 0.13), transparent 35%),
+    #f3faf5;
+}
+
+.auth-section::before,
+.auth-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-section::before {
+  width: 280px;
+  height: 280px;
+  top: -120px;
+  right: -70px;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.auth-section::after {
+  width: 220px;
+  height: 220px;
+  bottom: -100px;
+  left: -60px;
+  background: rgba(21, 128, 61, 0.08);
+}
+
+.auth-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 42px;
+  border: 1px solid #e1eee5;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 61, 46, 0.10);
+  animation: authFadeIn 0.55s ease both;
+}
+
+.auth-box h2 {
+  margin: 0 0 30px;
+  color: #0f3d2e;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.auth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.auth-box form label {
+  margin-top: 8px;
+  color: #344c3e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-box input {
+  width: 100%;
+  min-height: 51px;
+  padding: 0 15px;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  outline: none;
+  background: #f8fbf9;
+  color: #1c2b25;
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+
+.auth-box input::placeholder {
+  color: #9aa9a0;
+}
+
+.auth-box input:hover {
+  border-color: #9bc9aa;
+}
+
+.auth-box input:focus {
+  border-color: #16834d;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(22, 131, 77, 0.10);
+}
+
+.auth-box form button[type="submit"] {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f3d2e, #198653);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(20, 108, 67, 0.20);
+  transition: all 0.25s ease;
+}
+
+.auth-box form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #0b3024, #146c43);
+  box-shadow: 0 12px 25px rgba(20, 108, 67, 0.27);
+}
+
+.auth-box form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+.auth-box > p {
+  margin: 25px 0 0;
+  color: #64746a;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-box .text-button {
+  padding: 3px 5px;
+  border: none;
+  background: transparent;
+  color: #16834d;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-box .text-button:hover {
+  color: #0f3d2e;
+  text-decoration: underline;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-section {
+    min-height: 75vh;
+    padding: 35px 16px;
+  }
+
+  .auth-box {
+    padding: 30px 23px;
+    border-radius: 19px;
+  }
+
+  .auth-box h2 {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-box,
+  .auth-box * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* PROFESSIONAL AUTH NAVBAR */
+
+.app > .header {
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5eee7;
+  box-shadow: 0 3px 15px rgba(15, 61, 46, 0.06);
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #0f3d2e;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.brand-name {
+  color: #0f3d2e;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.brand-tagline {
+  color: #718078;
+  font-size: 11px;
+}
+
+.header .main-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header .nav-button {
+  padding: 10px 13px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #344c3e;
+  font-weight: 600;
+}
+
+.header .nav-button:hover {
+  background: #f0f8f2;
+  color: #16834d;
+}
+
+.header .auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.header .login-button,
+.header .register-button {
+  padding: 11px 21px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.header .login-button {
+  border: 1px solid #16834d;
+  background: #ffffff;
+  color: #16834d;
+}
+
+.header .register-button {
+  border: 1px solid #0f3d2e;
+  background: #0f3d2e;
+  color: #ffffff;
+}
+
+.header .login-button:hover,
+.header .register-button:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .app > .header {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .header .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+/* =================================
+   CIVIC FIX - REPORT FORM DESIGN
+================================= */
+
+.report-section {
+  width: 100%;
+  min-height: calc(100vh - 78px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(74, 222, 128, 0.13), transparent 32%),
+    #f3faf5;
+}
+
+.form-box {
+  width: min(810px, 100%);
+  padding: 42px 50px;
+  background: #fff;
+  border: 1px solid #dbe8df;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(20, 108, 67, 0.12);
+}
+
+.form-box h2 {
+  text-align: center;
+  color: #174a32;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.form-box form {
+  width: 100%;
+}
+
+.form-box label {
+  display: block;
+  color: #35483f;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 20px 0 9px;
+  text-align: left;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #ccd9d1;
+  border-radius: 12px;
+  background: #fff;
+  color: #26372f;
+  padding: 13px 16px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+  border-color: #146c43;
+  box-shadow: 0 0 0 4px rgba(20, 108, 67, 0.11);
+}
+
+.form-box textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+.form-box input[type="file"] {
+  padding: 12px;
+  background: #f6faf7;
+  cursor: pointer;
+}
+
+.form-box .image-preview {
+  margin-top: 18px;
+  padding: 10px;
+  background: #f5faf7;
+  border: 1px solid #dbe8df;
+  border-radius: 15px;
+}
+
+.form-box form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b4d30, #198653);
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(20, 108, 67, 0.2);
+  transition: 0.25s ease;
+}
+
+.form-box form button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px rgba(20, 108, 67, 0.3);
+}
+
+@media (max-width: 600px) {
+  .report-section {
+    padding: 30px 14px;
+  }
+
+  .form-box {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+}

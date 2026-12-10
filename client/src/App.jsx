@@ -1,6 +1,8 @@
  import { useEffect, useState } from "react";
 import axios from "axios";
-import "./App.css";
+ import LandingPage from "./pages/LandingPage.jsx";
+ import "./Auth.css";
+//import "./App.css";
  const AUTH_API =
   "https://civic-fix-production.up.railway.app/api/auth";
 
@@ -853,7 +855,7 @@ const filteredComplaints = complaints.filter((complaint) => {
           />
 
           <button type="submit">
-            Register
+            Sign Up
           </button>
         </form>
 
@@ -863,7 +865,7 @@ const filteredComplaints = complaints.filter((complaint) => {
             className="text-button"
             onClick={() => setActivePage("login")}
           >
-            Login
+            Sign In
           </button>
         </p>
       </div>
@@ -875,7 +877,7 @@ const filteredComplaints = complaints.filter((complaint) => {
   const renderLogin = () => (
     <section className="auth-section">
       <div className="auth-box">
-        <h2>Login</h2>
+        <h2>Sign In</h2>
 
         <form onSubmit={handleLogin}>
           <label>Email</label>
@@ -900,9 +902,9 @@ const filteredComplaints = complaints.filter((complaint) => {
             required
           />
 
-          <button type="submit">
-            Login
-          </button>
+           <button type="submit">
+            Sign In
+            </button>
         </form>
 
         <p>
@@ -911,7 +913,7 @@ const filteredComplaints = complaints.filter((complaint) => {
             className="text-button"
             onClick={() => setActivePage("register")}
           >
-            Register
+            Sign Up
           </button>
         </p>
       </div>
@@ -922,6 +924,7 @@ const filteredComplaints = complaints.filter((complaint) => {
 
   return (
     <div className="app">
+     {activePage !== "home" && (
      <header className="header">
 
   <button
@@ -1009,14 +1012,14 @@ const filteredComplaints = complaints.filter((complaint) => {
           className="login-button"
           onClick={() => setActivePage("login")}
         >
-          Login
+          Sign In
         </button>
 
         <button
           className="register-button"
           onClick={() => setActivePage("register")}
         >
-          Register
+          Sign Up
         </button>
 
       </div>
@@ -1024,8 +1027,17 @@ const filteredComplaints = complaints.filter((complaint) => {
 
   </nav>
 </header>
+     )}
 
-      {activePage === "home" && renderHome()}
+      {activePage === "home" && (
+        <LandingPage
+          onSignIn={() => setActivePage("login")}
+          onSignUp={() => setActivePage("register")}
+          onReport={() => setActivePage("report")}
+          user={user}
+          onLogout={handleLogout}
+        />
+      )}
       {activePage === "report" && renderReport()}
       {activePage === "complaints" && renderComplaints()}
       {activePage === "myComplaints" && renderMyComplaints()}
@@ -1035,11 +1047,13 @@ const filteredComplaints = complaints.filter((complaint) => {
       {activePage === "register" && renderRegister()}
       {activePage === "login" && renderLogin()}
 
-      <footer>
-        <p>
-          © 2026 Civic Fix | Smart Civic Problem Reporting System
-        </p>
-      </footer>
+      {activePage !== "home" && (
+        <footer>
+          <p>
+            © 2026 Civic Fix | Smart Civic Problem Reporting System
+          </p>
+        </footer>
+      )}
     </div>
   );
 }
