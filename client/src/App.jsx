@@ -272,14 +272,14 @@ setImagePreview("");
 };
   // ---------------- LOGOUT ----------------
 
-  const handleLogout = () => {
+  const handleSignOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
     setUser(null);
     setActivePage("home");
 
-    alert("Logged out successfully!");
+    alert("Signed out successfully!");
   };
 
   useEffect(() => {
@@ -1012,20 +1012,20 @@ const filteredComplaints = complaints.filter((complaint) => {
           Hi, {user.name}
         </span>
 
-        <button
-          className="logout-button"
-          onClick={handleLogout}
-        >
-          Logout
-        </button>
-
+         <button
+  type="button"
+  className="logout-button"
+  onClick={handleSignOut}
+>
+  Sign Out
+</button>
       </div>
     ) : (
       <div className="auth-buttons">
 
         <button
-          className="login-button"
-          onClick={() => setActivePage("login")}
+          className="SignIn-button"
+          onClick={() => setActivePage("Sign In")}
         >
           Sign In
         </button>
@@ -1050,7 +1050,7 @@ const filteredComplaints = complaints.filter((complaint) => {
           onSignUp={() => setActivePage("register")}
           onReport={() => setActivePage("report")}
           user={user}
-          onLogout={handleLogout}
+          onLogout={handleSignOut}
         />
       )}
       {activePage === "report" && renderReport()}
