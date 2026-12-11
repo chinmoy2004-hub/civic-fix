@@ -35,10 +35,9 @@ router.post(
   upload.single("image"),
   async (req, res) => {
     try {
-      const imageUrl = req.file
-        ? `http://localhost:5000/uploads/${req.file.filename}`
-        : "";
-
+       const imageUrl = req.file
+  ? `${process.env.RENDER_EXTERNAL_URL || `https://${req.get("host")}`}/uploads/${req.file.filename}`
+  : "";
      const complaint = new Complaint({
   ...req.body,
   userId: req.user.userId,
