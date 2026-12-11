@@ -1,4 +1,4 @@
- name: Deploy Civic Fix
+name: Deploy Civic Fix
 
 on:
   push:
