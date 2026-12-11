@@ -39,10 +39,11 @@ router.post(
         ? `http://localhost:5000/uploads/${req.file.filename}`
         : "";
 
-      const complaint = new Complaint({
-        ...req.body,
-        imageUrl,
-      });
+     const complaint = new Complaint({
+  ...req.body,
+  userId: req.user.userId,
+  imageUrl,
+});
 
       await complaint.save();
 
@@ -58,6 +59,21 @@ router.post(
     }
   }
 );
+// GET LOGGED-IN USER'S COMPLAINTS
+router.get("/my", protect, async (req, res) => {
+  try {
+    const complaints = await Complaint.find({
+      userId: req.user.userId,
+    }).sort({ createdAt: -1 });
+
+    res.status(200).json(complaints);
+  } catch (error) {
+    res.status(500).json({
+      message: "Error fetching your complaints",
+      error: error.message,
+    });
+  }
+});
 
 // ================= GET ALL COMPLAINTS =================
 // Public

@@ -9,7 +9,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-function Navbar({ onSignIn, onSignUp, user, onLogout }) {
+function Navbar({ onSignIn, onSignUp, user, onSignOut}) {
   const [isOpen, setIsOpen] = useState(false)
 
   const signIn = () => { setIsOpen(false); onSignIn?.() }
@@ -43,7 +43,7 @@ function Navbar({ onSignIn, onSignUp, user, onLogout }) {
           {user ? (
             <>
               <span className="hidden text-sm font-semibold text-forest-900 sm:block">Hi, {user.name}</span>
-              <button type="button" onClick={onLogout} className="hidden rounded-full bg-forest-900 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-forest-900/20 transition hover:-translate-y-0.5 hover:bg-forest-700 sm:block">Logout</button>
+              <button type="button" onClick={onSignOut} className="hidden rounded-full bg-forest-900 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-forest-900/20 transition hover:-translate-y-0.5 hover:bg-forest-700 sm:block">Sign Out</button>
             </>
           ) : (
             <>
@@ -66,7 +66,7 @@ function Navbar({ onSignIn, onSignUp, user, onLogout }) {
           </ul>
           <div className="mt-4 flex gap-3 sm:hidden">
             {user ? (
-              <button type="button" onClick={() => { setIsOpen(false); onLogout?.() }} className="flex-1 rounded-full bg-forest-900 py-2.5 font-semibold text-white">Logout</button>
+              <button type="button" onClick={() => { setIsOpen(false); onSignOut?.() }} className="flex-1 rounded-full bg-forest-900 py-2.5 font-semibold text-white">Sign Out</button>
             ) : (
               <>
                 <button type="button" onClick={signIn} className="flex-1 rounded-full border border-forest-900 py-2.5 font-semibold text-forest-900">Sign In</button>

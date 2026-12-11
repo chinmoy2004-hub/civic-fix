@@ -2,13 +2,12 @@
 import axios from "axios";
  import LandingPage from "./pages/LandingPage.jsx";
  import "./Auth.css";
-//import "./App.css";
- const AUTH_API =
-  "https://civic-fix-production.up.railway.app/api/auth";
+ import appCssUrl from './App.css?url';
+   const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-const COMPLAINT_API =
-  "https://civic-fix-production.up.railway.app/api/complaints";
-function App() {
+const AUTH_API = `${API_BASE}/api/auth`;
+const COMPLAINT_API = `${API_BASE}/api/complaints`;
+  function App() {
   const [complaints, setComplaints] = useState([]);
 
   const [activePage, setActivePage] = useState("home");
@@ -17,6 +16,22 @@ function App() {
     const savedUser = localStorage.getItem("user");
     return savedUser ? JSON.parse(savedUser) : null;
   });
+
+  // App.css only for non-home pages
+  useEffect(() => {
+    if (activePage === "home") return;
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = appCssUrl;
+    document.head.appendChild(link);
+
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, [activePage]);
+
+  // তোমার বাকি existing code এখান থেকে আগের মতো থাকবে
 
   const [complaintData, setComplaintData] = useState({
   name: "",

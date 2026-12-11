@@ -3736,19 +3736,17 @@ body,
 }
 
 /* Animation wrapper stays behind the content */
-.city-animation,
-.city-animation-container,
-.city-scene,
-.city-background {
+ .home-premium .city-animation {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 45% !important;
+  height: 230px !important;
   pointer-events: none !important;
-  z-index: 0 !important;
+  z-index: 1 !important;
   overflow: hidden !important;
 }
-
 /* Main hero content must stay above animation */
 .hero-content,
 .home-content,
@@ -3868,3 +3866,435 @@ button,
   box-sizing: border-box;
   max-width: 100%;
 }
+/* ==========================================
+   CIVIC FIX - AUTHENTICATION UI ENHANCEMENT
+   ========================================== */
+
+.auth-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(44, 150, 91, 0.15), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(20, 108, 67, 0.12), transparent 35%);
+}
+
+.auth-box {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 42px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 60px rgba(20, 108, 67, 0.14);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-box:hover {
+  box-shadow: 0 25px 65px rgba(20, 108, 67, 0.19);
+}
+
+.auth-box h2 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+.auth-box form label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #344c3e;
+}
+
+.auth-box input {
+  min-height: 49px;
+  border: 1px solid #d5e3d9;
+  border-radius: 12px;
+  background: #f9fcfa;
+  font-size: 15px;
+}
+
+.auth-box input:hover {
+  border-color: #91bca1;
+}
+
+.auth-box input:focus {
+  border-color: #16834d;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(22, 131, 77, 0.10);
+}
+
+.auth-box form button[type="submit"] {
+  min-height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b4d30, #198653);
+  box-shadow: 0 8px 20px rgba(20, 108, 67, 0.20);
+}
+
+.auth-box form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #083b25, #146c43);
+}
+
+.auth-box .text-button {
+  font-size: 15px;
+}
+
+.auth-box .text-button:hover {
+  color: #0b4d30;
+}
+
+@media (max-width: 500px) {
+  .auth-box {
+    padding: 30px 22px;
+    border-radius: 19px;
+  }
+
+  .auth-box h2 {
+    font-size: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-box,
+  .auth-box * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== CIVIC FIX NEW LANDING PAGE LAYOUT FIX ===== */
+
+.landing-root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #ffffff;
+}
+
+.landing-root main {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+
+.landing-root main > section {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.landing-root button,
+.landing-root a {
+  z-index: auto;
+}
+
+.landing-root .hero {
+  min-height: auto;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.landing-root .hero h1 {
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  .landing-root main > section {
+    overflow-x: clip;
+  }
+}
+/* =========================================
+   FINAL HOME PAGE LAYOUT FIX
+   ========================================= */
+
+.home-premium {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  padding: 75px clamp(25px, 6vw, 90px) 45px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Background overlay */
+.home-premium .home-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* City animation */
+.home-premium .city-animation {
+  position: absolute !important;
+  right: 3%;
+  bottom: 0;
+  width: 45%;
+  height: 300px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Main content */
+.home-premium .home-content-premium {
+  position: relative !important;
+  z-index: 5;
+  width: 60%;
+  max-width: 750px;
+  margin: 0;
+}
+
+/* Heading */
+.home-premium .home-content-premium h1 {
+  position: relative;
+  line-height: 1.08;
+}
+
+/* Features */
+.home-premium .home-features {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 40px;
+  position: relative;
+  z-index: 5;
+}
+
+.home-premium .feature-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+  padding: 13px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .home-premium {
+    padding: 55px 25px 240px;
+  }
+
+  .home-premium .home-content-premium {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .home-premium .home-buttons,
+  .home-premium .home-features {
+    justify-content: center;
+  }
+
+  .home-premium .city-animation {
+    width: 100%;
+    height: 210px;
+    right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-premium {
+    padding: 45px 18px 190px;
+  }
+
+  .home-premium .home-content-premium h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .home-premium .home-features {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-premium .feature-item {
+    width: 100%;
+  }
+
+  .home-premium .city-animation {
+    height: 160px;
+  }
+}
+/* HOME PAGE QUICK FIX */
+.home-premium {
+  display: block !important;
+  position: relative !important;
+  width: 100%;
+  min-height: 85vh;
+  padding: 60px 5%;
+  overflow: hidden;
+}
+
+.home-content-premium {
+  position: relative !important;
+  z-index: 10 !important;
+  width: 100% !important;
+  max-width: 850px !important;
+}
+
+.home-content-premium h1 {
+  display: block;
+  line-height: 1.2 !important;
+  margin-bottom: 20px;
+}
+
+.home-content-premium p {
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.home-buttons,
+.home-features {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.city-animation {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+.home-overlay {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .home-premium {
+    padding: 40px 20px 200px;
+  }
+
+  .home-content-premium {
+    text-align: center;
+  }
+
+  .home-buttons,
+  .home-features {
+    justify-content: center;
+  }
+}
+/* TEMPORARY HOME PAGE DIAGNOSTIC */
+.home-premium {
+  display: block !important;
+  position: relative !important;
+  min-height: 85vh !important;
+  padding: 60px 6% !important;
+}
+
+.home-premium .city-animation,
+.home-premium .home-overlay {
+  display: none !important;
+}
+
+.home-premium .home-content-premium {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 850px !important;
+  margin: 0 auto !important;
+  text-align: left !important;
+}
+
+.home-premium .home-content-premium h1 {
+  display: block !important;
+  font-size: clamp(42px, 6vw, 72px) !important;
+  line-height: 1.15 !important;
+}
+
+.home-premium .home-features {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 15px !important;
+}
+/* CIVIC FIX - LANDING HERO OVERLAP FIX */
+
+.landing-root #home {
+  display: block !important;
+  width: 100% !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.landing-root #home > div.relative.mx-auto {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 48px !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 80px 32px !important;
+}
+
+.landing-root #home h1 {
+  display: block !important;
+  position: relative !important;
+  font-size: clamp(36px, 4.5vw, 60px) !important;
+  line-height: 1.15 !important;
+  overflow-wrap: break-word !important;
+}
+
+.landing-root #home p {
+  display: block !important;
+
+  line-height: 1.7 !important;
+}
+
+@media (max-width: 768px) {
+  .landing-root #home > div.relative.mx-auto {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 55px 22px !important;
+  }
+}
+/* CIVIC FIX - HOME PAGE SECTION FLOW FIX */
+
+.landing-root main {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.landing-root main > section {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+.landing-root #home {
+  overflow: hidden !important;
+}
+
+.landing-root #how-it-works,
+.landing-root #about,
+.landing-root #categories,
+.landing-root #contact {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+ 
