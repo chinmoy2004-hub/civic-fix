@@ -1,6 +1,7 @@
  const express = require("express");
 const router = express.Router();
 const multer = require("multer");
+const cloudinary = require("cloudinary").v2;
 
 const Complaint = require("../models/Complaint");
 
@@ -11,21 +12,28 @@ const {
 
 // ================= IMAGE UPLOAD SETUP =================
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-
-  filename: (req, file, cb) => {
-    const uniqueName =
-      Date.now() + "-" + file.originalname;
-
-    cb(null, uniqueName);
-  },
+ cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
+const uploadToCloudinary = (buffer) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder: "civic-fix/complaints" },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result.secure_url);
+      }
+    );
+
+    stream.end(buffer);
+  });
+};
 // ================= CREATE COMPLAINT =================
 // Logged-in user
 
@@ -36,7 +44,7 @@ router.post(
   async (req, res) => {
     try {
        const imageUrl = req.file
-  ? `${process.env.RENDER_EXTERNAL_URL || `https://${req.get("host")}`}/uploads/${req.file.filename}`
+  ? await uploadToCloudinary(req.file.buffer)
   : "";
      const complaint = new Complaint({
   ...req.body,
