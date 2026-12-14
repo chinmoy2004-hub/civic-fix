@@ -12,9 +12,10 @@ const app = express();
  // Middleware
  app.use(cors({
   origin: [
-    "https://chinmoy2004-hub.github.io",
-    "http://localhost:5173"
-  ],
+  "https://chinmoy2004-hub.github.io",
+  "https://civic-fix-107.netlify.app",
+  "http://localhost:5173"
+],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
